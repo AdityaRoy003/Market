@@ -60,16 +60,28 @@ Scan the QR code with Expo Go app on your phone or press `a` for Android emulato
 - **Web**: React, Vite, Tailwind CSS, Lucide React, Axios
 - **Mobile**: React Native, Expo, React Navigation
 
-## 🚀 Vercel Deployment
+## 🚀 Render Deployment
 
-This project is configured for easy deployment on Vercel.
+This project is configured for seamless deployment on Render.
 
-### 1. Backend (API)
-- Connect your GitHub repository to Vercel and import the `backend` folder.
-- Add your PostgreSQL `DATABASE_URL` and a secret `JWT_SECRET` in the Environment Variables tab.
-- Vercel will automatically detect the `vercel.json` and deploy it as serverless functions.
+### 1. Database (PostgreSQL)
+- Create a new **PostgreSQL** database in the Render dashboard.
+- Copy the **Internal Database URL**.
 
-### 2. Web (Frontend)
-- Import the `web` folder as a separate Vercel project.
-- Add `VITE_API_URL` as an Environment Variable pointing to your backend URL.
-- Deploy! 🎉
+### 2. Backend (Web Service)
+- Create a new **Web Service** and connect your GitHub repo.
+- **Root Directory**: `backend`
+- **Build Command**: `npm install && npx prisma generate && npm run build`
+- **Start Command**: `npm start`
+- **Environment Variables**:
+    - `DATABASE_URL`: (Paste your Internal Database URL here)
+    - `JWT_SECRET`: (A secure random string)
+    - `NODE_ENV`: `production`
+
+### 3. Web App (Static Site)
+- Create a new **Static Site** and connect your GitHub repo.
+- **Root Directory**: `web`
+- **Build Command**: `npm install && npm run build`
+- **Publish Directory**: `dist`
+- **Environment Variables**:
+    - `VITE_API_URL`: (The URL of your deployed Render Web Service)
