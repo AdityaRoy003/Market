@@ -13,6 +13,8 @@ interface Product {
     image: string;
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 const ProductDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -24,7 +26,7 @@ const ProductDetail = () => {
     useEffect(() => {
         const fetchProduct = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/products/${id}`);
+                const response = await axios.get(`${API_URL}/products/${id}`);
                 setProduct(response.data);
             } catch (error) {
                 console.error('Error fetching product:', error);
@@ -37,7 +39,7 @@ const ProductDetail = () => {
             const token = localStorage.getItem('token');
             if (token) {
                 try {
-                    const response = await axios.get('http://localhost:3000/favorites', {
+                    const response = await axios.get(`${API_URL}/favorites`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     const favs = response.data;
@@ -57,7 +59,7 @@ const ProductDetail = () => {
         if (!token) return alert('Please login to favorite products');
 
         try {
-            await axios.post(`http://localhost:3000/favorites/${id}`, {}, {
+            await axios.post(`${API_URL}/favorites/${id}`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setIsFavorite(!isFavorite);

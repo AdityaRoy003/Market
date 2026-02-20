@@ -56,6 +56,20 @@ Scan the QR code with Expo Go app on your phone or press `a` for Android emulato
 - `POST /favorites/:id`: Toggle favorite (requires Auth)
 
 ## Tech Stack
-- **Backend**: Express, Prisma, SQLite, JWT, bcryptjs
+- **Backend**: Express, Prisma, SQLite (Dev) / PostgreSQL (Prod), JWT, bcryptjs
 - **Web**: React, Vite, Tailwind CSS, Lucide React, Axios
 - **Mobile**: React Native, Expo, React Navigation
+
+## 🚀 Vercel Deployment
+
+This project is configured for easy deployment on Vercel.
+
+### 1. Backend (API)
+- Connect your GitHub repository to Vercel and import the `backend` folder.
+- Add your PostgreSQL `DATABASE_URL` and a secret `JWT_SECRET` in the Environment Variables tab.
+- Vercel will automatically detect the `vercel.json` and deploy it as serverless functions.
+
+### 2. Web (Frontend)
+- Import the `web` folder as a separate Vercel project.
+- Add `VITE_API_URL` as an Environment Variable pointing to your backend URL.
+- Deploy! 🎉

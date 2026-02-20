@@ -13,6 +13,8 @@ interface Product {
     description: string;
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 const Home = () => {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
@@ -24,7 +26,7 @@ const Home = () => {
         const fetchProducts = async () => {
             try {
                 const search = searchParams.get('search') || '';
-                const response = await axios.get(`http://localhost:3000/products?search=${search}`);
+                const response = await axios.get(`${API_URL}/products?search=${search}`);
                 setProducts(response.data.products);
             } catch (error) {
                 console.error('Error fetching products:', error);
@@ -37,7 +39,7 @@ const Home = () => {
             const token = localStorage.getItem('token');
             if (token) {
                 try {
-                    const response = await axios.get('http://localhost:3000/favorites', {
+                    const response = await axios.get(`${API_URL}/favorites`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     setFavorites(response.data.map((fav: any) => fav.id));
@@ -57,7 +59,7 @@ const Home = () => {
         if (!token) return alert('Please login to favorite products');
 
         try {
-            await axios.post(`http://localhost:3000/favorites/${productId}`, {}, {
+            await axios.post(`${API_URL}/favorites/${productId}`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFavorites(prev =>

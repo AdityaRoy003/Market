@@ -8,6 +8,8 @@ interface FavoritesContextType {
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [favoritesCount, setFavoritesCount] = useState(0);
 
@@ -18,7 +20,7 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             return;
         }
         try {
-            const response = await axios.get('http://localhost:3000/favorites', {
+            const response = await axios.get(`${API_URL}/favorites`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFavoritesCount(response.data.length);

@@ -12,6 +12,8 @@ interface Product {
     image: string;
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 const Favorites = () => {
     const [favorites, setFavorites] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
@@ -28,7 +30,7 @@ const Favorites = () => {
             return;
         }
         try {
-            const res = await axios.get('http://localhost:3000/favorites', {
+            const res = await axios.get(`${API_URL}/favorites`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFavorites(res.data);
@@ -44,7 +46,7 @@ const Favorites = () => {
         const token = localStorage.getItem('token');
         if (!token) return;
         try {
-            await axios.post(`http://localhost:3000/favorites/${productId}`, {}, {
+            await axios.post(`${API_URL}/favorites/${productId}`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFavorites(favorites.filter(p => p.id !== productId));
